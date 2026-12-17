@@ -1,0 +1,27 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "zlinktalk-loja",
+  "main": "server/app.js",
+  "compatibility_date": "2025-10-01",
+  // Para produção, vincule o banco D1 como DB. Consulte o README.
+  "vars": {
+    "CEP_ORIGEM": "35300000",
+    "SUPERFRETE_EMAIL": "dinizrfoficial@gmail.com",
+    "SUPERFRETE_SERVICOS": "1,2",
+    "MP_AMBIENTE": "sandbox",
+    "SUPERFRETE_AMBIENTE": "sandbox",
+    "LOJA_URL": "https://zlinktalk.com.br/loja/"
+  },
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": true
+  },
+  "ratelimits": [
+    {
+      "name": "LIMITE",
+      "namespace_id": "6056",
+      "simple": { "limit": 20, "period": 60 }
+    }
+  ]
+}
